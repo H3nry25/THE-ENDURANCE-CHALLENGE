@@ -21,7 +21,6 @@ RUN npm ci --omit=dev && npm cache clean --force
 # Copy drizzle-kit & schema for db:push if needed, or keep minimal
 COPY --from=builder /app/dist ./dist
 COPY drizzle.config.ts ./
-COPY src/db/schema.ts ./src/db/schema.ts
 
 RUN mkdir -p /app/uploads
 
