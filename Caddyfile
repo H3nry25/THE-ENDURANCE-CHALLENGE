@@ -1,0 +1,22 @@
+{$SITE_ADDRESS::80} {
+	encode gzip zstd
+
+	# Reverse proxy API requests to Fastify backend
+	handle /api/* {
+		reverse_proxy backend:3000
+	}
+
+	# Serve uploaded payment receipts securely
+	handle_path /uploads/* {
+		root * /srv/uploads
+		file_server
+		header Cache-Control "public, max-age=86400"
+	}
+
+	# Serve React SPA static files
+	handle {
+		root * /srv/frontend
+		try_files {path} /index.html
+		file_server
+	}
+}

@@ -1,0 +1,23 @@
+# Dependencias y builds
+node_modules/
+dist/
+frontend/dist/
+backend/dist/
+
+# Variables de entorno reales (NUNCA subir al repo)
+.env
+backend/.env
+frontend/.env
+
+# Base de datos SQLite y backups locales
+*.db
+*.db-wal
+*.db-shm
+data/
+backups/
+
+# Logs y sistema
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

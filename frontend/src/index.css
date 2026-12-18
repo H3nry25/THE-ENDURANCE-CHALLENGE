@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #020617;
+    color: #f8fafc;
+    font-family: 'Barlow', system-ui, -apple-system, sans-serif;
+  }
+}
+
+.font-display {
+  font-family: 'Barlow Condensed', sans-serif;
+}
+
+.font-chrome {
+  font-family: 'Anton', 'Barlow Condensed', sans-serif;
+}
+
+/* Multi-stop metallic chrome with alternating light/dark reflections and layered bevel */
+.chrome-100x100 {
+  position: relative;
+  display: inline-block;
+  background-image: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #e2e8f0 18%,
+    #64748b 36%,
+    #0f172a 48%,
+    #f8fafc 53%,
+    #cbd5e1 68%,
+    #475569 84%,
+    #e2e8f0 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.35);
+  filter: drop-shadow(0 2px 0 rgba(15, 23, 42, 0.95))
+          drop-shadow(0 6px 14px rgba(0, 102, 255, 0.45))
+          drop-shadow(0 0 28px rgba(0, 194, 255, 0.25));
+}
+
+/* Shine sweep overlay (GPU-composited transform + opacity only) */
+@keyframes chromeSweep {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(240%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+.chrome-shine-wrapper {
+  position: relative;
+  overflow: hidden;
+  display: inline-block;
+}
+
+.chrome-shine-bar {
+  position: absolute;
+  top: -10%;
+  left: 0;
+  width: 38%;
+  height: 120%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.15) 30%,
+    rgba(255, 255, 255, 0.85) 50%,
+    rgba(0, 194, 255, 0.45) 65%,
+    transparent 100%
+  );
+  pointer-events: none;
+  transform: translateX(-140%) skewX(-22deg);
+  animation: chromeSweep 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.45s 1 forwards;
+}
+
+.chrome-shine-bar-periodic {
+  position: absolute;
+  top: -10%;
+  left: 0;
+  width: 32%;
+  height: 120%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.08) 35%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 100%
+  );
+  pointer-events: none;
+  transform: translateX(-140%) skewX(-22deg);
+  animation: chromeSweep 1.4s cubic-bezier(0.22, 1, 0.36, 1) 4.5s infinite;
+  animation-delay: 4.5s;
+}
+
+/* Form error shake (transform only) */
+@keyframes errorShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+.animate-shake {
+  animation: errorShake 0.36s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+/* Flip digit animation */
+@keyframes flipIn {
+  0% {
+    transform: rotateX(-75deg);
+    opacity: 0.4;
+  }
+  100% {
+    transform: rotateX(0deg);
+    opacity: 1;
+  }
+}
+
+.animate-flip-digit {
+  animation: flipIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transform-origin: center top;
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .chrome-shine-bar,
+  .chrome-shine-bar-periodic,
+  .animate-shake,
+  .animate-flip-digit {
+    animation: none !important;
+  }
+}

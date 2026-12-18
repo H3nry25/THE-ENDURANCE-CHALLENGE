@@ -1,0 +1,12 @@
+{
+  "name": "endurance-100x100",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "npx concurrently -n BACK,FRONT -c cyan,blue \"npm --prefix backend run dev\" \"npm --prefix frontend run dev\"",
+    "migrate": "npm --prefix backend run migrate",
+    "crear-admin": "npm --prefix backend run crear-admin",
+    "seed": "npm --prefix backend run seed",
+    "seed:limpiar": "npm --prefix backend run seed:limpiar"
+  }
+}
